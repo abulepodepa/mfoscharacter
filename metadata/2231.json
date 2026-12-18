@@ -1,0 +1,52 @@
+{
+ "name": "MfosCharacter #2231",
+ "description": "MfosCharacter \u2014 10,000 pixel characters on Robinhood Chain. Every token is generated from 16 trait layers across five rarity tiers. Free whitelist mint for the first 24 hours, then public mint at a 0.0000345 ETH (~$0.05) fee. Max 100 per transaction.",
+ "image": "https://abulepodepa.github.io/mfoscharacter/img/tokens/2231.png",
+ "external_url": "https://abulepodepa.github.io/mfoscharacter/",
+ "attributes": [
+  {
+   "trait_type": "Tier",
+   "value": "Uncommon"
+  },
+  {
+   "trait_type": "Head",
+   "value": "Tall"
+  },
+  {
+   "trait_type": "Skin",
+   "value": "#cd9166"
+  },
+  {
+   "trait_type": "Hair",
+   "value": "Buzz"
+  },
+  {
+   "trait_type": "Hair Color",
+   "value": "#e9e9f2"
+  },
+  {
+   "trait_type": "Eyes",
+   "value": "Closed"
+  },
+  {
+   "trait_type": "Mouth",
+   "value": "Flat"
+  },
+  {
+   "trait_type": "Mask",
+   "value": "Neon"
+  },
+  {
+   "trait_type": "Torso",
+   "value": "Tee"
+  },
+  {
+   "trait_type": "Background",
+   "value": "Vapor"
+  },
+  {
+   "trait_type": "Neon",
+   "value": "#00e5ff"
+  }
+ ]
+}

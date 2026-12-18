@@ -1,0 +1,68 @@
+{
+ "name": "MfosCharacter #6287",
+ "description": "MfosCharacter \u2014 10,000 pixel characters on Robinhood Chain. Every token is generated from 16 trait layers across five rarity tiers. Free whitelist mint for the first 24 hours, then public mint at a 0.0000345 ETH (~$0.05) fee. Max 100 per transaction.",
+ "image": "https://abulepodepa.github.io/mfoscharacter/img/tokens/6287.png",
+ "external_url": "https://abulepodepa.github.io/mfoscharacter/",
+ "attributes": [
+  {
+   "trait_type": "Tier",
+   "value": "Legendary"
+  },
+  {
+   "trait_type": "Head",
+   "value": "Wide"
+  },
+  {
+   "trait_type": "Skin",
+   "value": "#5f3a20"
+  },
+  {
+   "trait_type": "Hair",
+   "value": "Flat"
+  },
+  {
+   "trait_type": "Hair Color",
+   "value": "#e9e9f2"
+  },
+  {
+   "trait_type": "Eyes",
+   "value": "Laser"
+  },
+  {
+   "trait_type": "Mouth",
+   "value": "O"
+  },
+  {
+   "trait_type": "Facial Hair",
+   "value": "Beard"
+  },
+  {
+   "trait_type": "Mask",
+   "value": "Gas"
+  },
+  {
+   "trait_type": "Headwear",
+   "value": "Crown"
+  },
+  {
+   "trait_type": "Ears",
+   "value": "Multi"
+  },
+  {
+   "trait_type": "Neck",
+   "value": "DogTag"
+  },
+  {
+   "trait_type": "Torso",
+   "value": "Leather"
+  },
+  {
+   "trait_type": "Background",
+   "value": "Aurora"
+  },
+  {
+   "trait_type": "Neon",
+   "value": "#00e5ff"
+  }
+ ]
+}

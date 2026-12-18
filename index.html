@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MfosCharacter — 10,000 pixel characters on Robinhood Chain</title>
+<meta name="description" content="MfosCharacter: 10,000 pixel characters on Robinhood Chain. 24h free whitelist, then a 0.0000345 ETH (~$0.05) public mint fee." />
+<meta property="og:title" content="MfosCharacter" />
+<meta property="og:image" content="/img/hero.png" />
+<link rel="icon" href="/img/logo.png" />
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/"><img src="/img/logo.png" alt="" />MFOSCHARACTER</a>
+    <a class="link" href="/">Home</a>
+    <a class="link" href="/mint.html">Mint</a>
+    <a class="link" href="/gallery.html">Gallery</a>
+    <span class="spacer"></span>
+    <button id="connect">CONNECT</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" style="border:0;padding-top:56px">
+    <div>
+      <h1>10,000 characters.<br /><span>Free 24 hours, then $0.05.</span></h1>
+      <p class="lead">
+        MfosCharacter is a pixel-art collection of 10,000 unique characters on Robinhood Chain,
+        generated from 16 trait layers. Whitelisted wallets mint free for 24 hours; after that the
+        mint stays open to everyone for a 0.0000345 ETH fee (~$0.05).
+      </p>
+      <a class="btn primary" href="/mint.html" style="display:inline-block">MINT</a>
+      <div class="stats">
+        <div class="stat"><div class="k">Supply</div><div class="v" id="supply">—</div></div>
+        <div class="stat"><div class="k">Phase</div><div class="v" id="phase">—</div></div>
+        <div class="stat"><div class="k">Public fee</div><div class="v" id="fee">0.0000345 ETH</div></div>
+        <div class="stat"><div class="k">Max / tx</div><div class="v">100</div></div>
+      </div>
+      <p style="color:var(--muted);font-size:12px;margin-top:10px" id="timer"></p>
+    </div>
+    <img class="art" src="/img/hero.png" alt="MfosCharacter samples" />
+  </section>
+
+  <section>
+    <h2>How the mint works</h2>
+    <table>
+      <tr><th>Phase</th><th>Window</th><th>Price</th><th>Who</th></tr>
+      <tr><td><b>Whitelist</b></td><td>first 24 hours</td><td><b>free</b></td><td>deployer 500 slots · your wallets 5 each · snapshot holders 1 each</td></tr>
+      <tr><td><b>Public</b></td><td>after 24h until sold out</td><td>0.0000345 ETH (~$0.05) mint fee</td><td>anyone, max 100 per tx</td></tr>
+    </table>
+    <p style="color:var(--muted);font-size:12px;margin-top:10px">
+      Free mints never advance the public phase; the 24h clock starts at deploy. 100% of the public
+      fee goes to the treasury wallet.
+    </p>
+  </section>
+
+  <section>
+    <h2>Rarity</h2>
+    <div class="tiers">
+      <div class="tier"><div class="name" style="color:#9696a0">Common</div><div class="n">4,500 · 45.0%</div><div class="bar"><i style="width:45%;background:#9696a0"></i></div></div>
+      <div class="tier"><div class="name" style="color:#50dc8c">Uncommon</div><div class="n">2,700 · 27.0%</div><div class="bar"><i style="width:27%;background:#50dc8c"></i></div></div>
+      <div class="tier"><div class="name" style="color:#50a0ff">Rare</div><div class="n">1,600 · 16.0%</div><div class="bar"><i style="width:16%;background:#50a0ff"></i></div></div>
+      <div class="tier"><div class="name" style="color:#b45aff">Epic</div><div class="n">900 · 9.0%</div><div class="bar"><i style="width:9%;background:#b45aff"></i></div></div>
+      <div class="tier"><div class="name" style="color:#f5c21a">Legendary</div><div class="n">300 · 3.0%</div><div class="bar"><i style="width:3%;background:#f5c21a"></i></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Traits</h2>
+    <div class="samples">
+      <img src="/img/tokens/33.png" alt="Legendary" />
+      <img src="/img/tokens/12.png" alt="Epic" />
+      <img src="/img/tokens/4.png" alt="Rare" />
+      <img src="/img/tokens/1.png" alt="Common" />
+      <img src="/img/tokens/2.png" alt="Common" />
+      <img src="/img/tokens/3.png" alt="Common" />
+    </div>
+    <table style="margin-top:16px">
+      <tr><th>Layer</th><th>Options</th></tr>
+      <tr><td>Head</td><td>Square · Wide · Tall · Narrow · Jaw</td></tr>
+      <tr><td>Eyes</td><td>Dots · Sleepy · Angry · Closed · Cyber · Laser (Epic+)</td></tr>
+      <tr><td>Eyewear</td><td>Round · Square · Monocle · 3D · VR</td></tr>
+      <tr><td>Mask</td><td>Surgical · Neon · Scarf · Gas · Oni</td></tr>
+      <tr><td>Headwear</td><td>Bandana · Visor · Crown · Halo (Legendary)</td></tr>
+      <tr><td>Ears / Neck</td><td>Stud · Hoop · Gauge · Multi / Chain · Pendant · Pearls · Choker · Dog Tag</td></tr>
+      <tr><td>Torso</td><td>Tee · Hoodie · Suit · Leather · Tank · Trench · Robot · Bare</td></tr>
+      <tr><td>Background</td><td>Solid · Scan · Grid · Glow · Sun · Circuit · Vapor · Aurora · City</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>FAQ</h2>
+    <table>
+      <tr><td style="width:34%">Is the art new?</td><td>Yes — 10,000 sprites generated by our own renderer from 16 trait layers; every token is unique.</td></tr>
+      <tr><td>When does metadata appear?</td><td>Immediately. <code>tokenURI</code> points at static JSON, so minted tokens resolve on the spot.</td></tr>
+      <tr><td>What if it does not sell out in 24h?</td><td>The whitelist closes and public mint opens at the 0.0000345 ETH fee until the 10,000 supply is gone.</td></tr>
+      <tr><td>Where does the money go?</td><td>100% of the public mint fee goes to the treasury wallet via <code>withdraw()</code>.</td></tr>
+    </table>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <span>© 2026 MfosCharacter</span>
+    <a href="https://robin.etherscan.io" target="_blank" rel="noopener">Explorer</a>
+    <span class="spacer"></span>
+    <span>Robinhood Chain · 4663</span>
+  </div>
+</footer>
+
+<script src="/js/vendor/ethers.umd.min.js"></script>
+<script src="/js/config.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Gallery — Onchain Robos</title>
+<link rel="icon" href="/img/logo.png" />
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/"><img src="/img/logo.png" alt="" />ONCHAIN ROBOS</a>
+    <a class="link" href="/">Home</a>
+    <a class="link" href="/mint.html">Mint</a>
+    <a class="link active" href="/gallery.html">Gallery</a>
+    <a class="link" href="/claim.html">Claim</a>
+    <span class="spacer"></span>
+    <button id="connect">CONNECT</button>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:36px">
+  <h2>Gallery — <span id="shown">0</span> loaded</h2>
+  <div class="filters" id="filters">
+    <button data-tier="all" aria-pressed="true">All</button>
+    <button data-tier="Legendary" aria-pressed="false">Legendary</button>
+    <button data-tier="Epic" aria-pressed="false">Epic</button>
+    <button data-tier="Rare" aria-pressed="false">Rare</button>
+    <button data-tier="Uncommon" aria-pressed="false">Uncommon</button>
+    <button data-tier="Common" aria-pressed="false">Common</button>
+  </div>
+  <div class="gallery-grid" id="grid"></div>
+  <div style="text-align:center;margin:26px 0">
+    <button id="more">LOAD MORE</button>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <span>© 2026 Onchain Robos</span>
+    <a href="https://robin.etherscan.io" target="_blank" rel="noopener">Explorer</a>
+    <span class="spacer"></span>
+    <span>Robinhood Chain · 4663</span>
+  </div>
+</footer>
+
+<script src="/js/vendor/ethers.umd.min.js"></script>
+<script src="/js/config.js"></script>
+<script src="/js/app.js"></script>
+<script>
+(async function () {
+  const grid = document.getElementById("grid");
+  const shownEl = document.getElementById("shown");
+  const moreBtn = document.getElementById("more");
+  let all = [], filtered = [], cursor = 0, page = 60;
+
+  const res = await fetch("/tokens.json");
+  all = await res.json();
+  filtered = all;
+
+  function render() {
+    const slice = filtered.slice(cursor, cursor + page);
+    for (const t of slice) {
+      const fig = document.createElement("figure");
+      fig.innerHTML = `<img loading="lazy" src="${window.CONFIG.IMG_BASE}/${t.id}.png" alt="Onchain Robos #${t.id}">
+        <figcaption><span>#${t.id}</span><span>${t.tier}</span></figcaption>`;
+      grid.appendChild(fig);
+    }
+    cursor += slice.length;
+    shownEl.textContent = cursor;
+    moreBtn.style.display = cursor >= filtered.length ? "none" : "inline-block";
+  }
+
+  document.getElementById("filters").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-tier]");
+    if (!b) return;
+    document.querySelectorAll("#filters button").forEach((x) => x.setAttribute("aria-pressed", "false"));
+    b.setAttribute("aria-pressed", "true");
+    const tier = b.dataset.tier;
+    filtered = tier === "all" ? all : all.filter((t) => t.tier === tier);
+    grid.innerHTML = ""; cursor = 0; render();
+  });
+
+  moreBtn.addEventListener("click", render);
+  render();
+})();
+</script>
+</body>
+</html>
