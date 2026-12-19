@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Whitelist — Neoncyberpunk</title>
+<link rel="icon" href="/img/logo.png" />
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/"><img src="/img/logo.png" alt="" />NEONCYBERPUNK</a>
+    <a class="link" href="/">Home</a>
+    <a class="link active" href="/wl.html">Whitelist</a>
+    <a class="link" href="/mint.html">Mint</a>
+    <a class="link" href="/gallery.html">Gallery</a>
+    <a class="link" href="https://x.com/Neoncyberpunk" target="_blank" rel="noopener">X</a>
+    <span class="spacer"></span>
+    <button id="connect">CONNECT</button>
+  </div>
+</header>
+
+<main class="wrap" style="padding-top:40px">
+  <h2>Whitelist check</h2>
+
+  <div class="mint-grid">
+    <div class="card">
+      <h3>Am I on the list?</h3>
+      <p style="color:var(--muted);font-size:13px;margin:0 0 16px">
+        Connect the wallet you used for the snapshot. The contract returns your free slots and
+        whether the 24-hour window is still open.
+      </p>
+
+      <button id="checkBtn" class="btn primary" style="width:100%">CHECK MY WALLET</button>
+
+      <div class="stats" style="grid-template-columns:1fr 1fr;margin-top:16px">
+        <div class="stat"><div class="k">Free slots</div><div class="v" id="quota">—</div></div>
+        <div class="stat"><div class="k">Minted by you</div><div class="v" id="mine">—</div></div>
+      </div>
+
+      <div id="verdict" style="margin-top:12px;font-size:14px"></div>
+      <div id="status"></div>
+
+      <div class="counter" style="margin-top:16px">
+        <button id="minus">−</button>
+        <input id="count" type="number" value="1" min="1" max="5" />
+        <button id="plus">+</button>
+        <button data-max>MAX</button>
+      </div>
+      <button id="mintBtn" class="btn primary" style="width:100%;margin-top:8px">MINT FREE</button>
+      <p style="color:var(--muted);font-size:12px;margin-top:12px">
+        Limit 5 per wallet · whitelist closes automatically after 24 hours
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Window</h3>
+      <table>
+        <tr><td>Phase</td><td id="phase">—</td></tr>
+        <tr><td>Closes in</td><td id="timer">—</td></tr>
+        <tr><td>Supply</td><td id="supply">—</td></tr>
+        <tr><td>Contract</td><td id="contractCell">—</td></tr>
+      </table>
+      <div class="notice" style="margin-top:14px;font-size:12px">
+        Slots were allocated from a snapshot of the top Robinhood collections (top holders),
+        the deployer allocation, and the project's generated wallets.
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <h2>How it works</h2>
+    <table>
+      <tr><th>Step</th><th>What happens</th></tr>
+      <tr><td>1 · Connect</td><td>The site switches your wallet to Robinhood Chain (4663) or offers to add it.</td></tr>
+      <tr><td>2 · Check</td><td><code>freeQuota(yourWallet)</code> is read from the contract — no off-chain database.</td></tr>
+      <tr><td>3 · Mint</td><td><code>freeMint(count)</code> spends your slots; the token resolves metadata immediately.</td></tr>
+      <tr><td>4 · After 24h</td><td>The free window closes on-chain; the mint continues for everyone until supply runs out.</td></tr>
+    </table>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <span>© 2026 Neoncyberpunk</span>
+    <a href="https://x.com/Neoncyberpunk" target="_blank" rel="noopener">X</a>
+    <a href="https://robin.etherscan.io" target="_blank" rel="noopener">Explorer</a>
+    <span class="spacer"></span>
+    <span>Robinhood Chain · 4663</span>
+  </div>
+</footer>
+
+<script src="/js/vendor/ethers.umd.min.js"></script>
+<script src="/js/config.js"></script>
+<script src="/js/app.js"></script>
+<script>
+(function () {
+  const C = window.CONFIG;
+  const ABI = [
+    "function freeQuota(address) view returns (uint256)",
+    "function balanceOf(address) view returns (uint256)",
+    "function totalSupply() view returns (uint256)",
+    "function wlEnd() view returns (uint256)",
+    "function wlOpen() view returns (bool)",
+    "function freeMint(uint256 count)",
+  ];
+  let provider, signer, account, wlOpen = false, quota = 0n;
+  const $ = (id) => document.getElementById(id);
+  const short = (a) => a.slice(0, 6) + "…" + a.slice(-4);
+  const status = (m, k) => { $("status").textContent = m || ""; $("status").dataset.kind = k || ""; };
+
+  async function ensureChain() {
+    const hex = "0x" + C.CHAIN_ID.toString(16);
+    try { await ethereum.request({ method: "wallet_switchEthereumChain", params: [{ chainId: hex }] }); }
+    catch (e) {
+      if (e.code === 4902) await ethereum.request({ method: "wallet_addEthereumChain", params: [{ chainId: hex, chainName: C.CHAIN_NAME, nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 }, rpcUrls: [C.RPC], blockExplorerUrls: [C.EXPLORER] }] });
+      else throw e;
+    }
+  }
+
+  function ro() {
+    provider = provider || new ethers.JsonRpcProvider(C.RPC, C.CHAIN_ID, { staticNetwork: true });
+    return new ethers.Contract(C.CONTRACT, ABI, signer || provider);
+  }
+
+  async function connect() {
+    if (!window.ethereum) { status("No wallet found.", "err"); return; }
+    try {
+      await ensureChain();
+      const a = await ethereum.request({ method: "eth_requestAccounts" });
+      account = a[0];
+      provider = new ethers.BrowserProvider(ethereum, "any");
+      signer = await provider.getSigner();
+      $("connect").textContent = short(account);
+      status("Connected", "ok");
+      await check();
+      await refreshWindow();
+    } catch (e) { status(e.shortMessage || e.message, "err"); }
+  }
+
+  async function check() {
+    if (!C.CONTRACT) { status("Contract is not deployed yet.", "err"); return; }
+    if (!account) { await connect(); if (!account) return; }
+    const c = ro();
+    try {
+      const [q, bal] = await Promise.all([c.freeQuota(account), c.balanceOf(account)]);
+      quota = BigInt(q);
+      $("quota").textContent = q.toString();
+      $("mine").textContent = Number(bal).toLocaleString();
+      const v = $("verdict");
+      if (quota > 0n) {
+        v.innerHTML = '<b style="color:#56e39f">You are whitelisted — ' + q.toString() + ' free slot(s).</b>';
+        $("mintBtn").disabled = false;
+      } else {
+        v.innerHTML = '<b style="color:#ff6b8a">This wallet has no free slots.</b>';
+        $("mintBtn").disabled = true;
+      }
+    } catch (e) { status(e.shortMessage || e.message, "err"); }
+  }
+
+  async function refreshWindow() {
+    if (!C.CONTRACT) return;
+    const c = ro();
+    try {
+      const [open, end, sup] = await Promise.all([c.wlOpen(), c.wlEnd(), c.totalSupply()]);
+      wlOpen = open;
+      $("phase").textContent = open ? "WHITELIST · OPEN" : "WHITELIST · CLOSED";
+      $("supply").textContent = Number(sup).toLocaleString() + " / 10,000";
+      const left = Number(end) * 1000 - Date.now();
+      if (left > 0) {
+        const h = Math.floor(left / 3.6e6), m = Math.floor((left % 3.6e6) / 6e4), s = Math.floor((left % 6e4) / 1000);
+        $("timer").textContent = h + "h " + m + "m " + s + "s";
+      } else {
+        $("timer").textContent = "closed";
+      }
+    } catch (e) {}
+  }
+
+  function count() {
+    const el = $("count");
+    const cap = Math.max(1, Math.min(5, Number(quota) || 1));
+    const n = Math.max(1, Math.min(cap, parseInt(el.value || "1", 10) || 1));
+    el.value = n;
+    return n;
+  }
+
+  async function mint() {
+    if (!C.CONTRACT) { status("Contract is not deployed yet.", "err"); return; }
+    if (!signer) { await connect(); if (!signer) return; }
+    const n = count();
+    try {
+      $("mintBtn").disabled = true; $("mintBtn").textContent = "Confirm…";
+      const c = new ethers.Contract(C.CONTRACT, ABI, signer);
+      const tx = await c.freeMint(n);
+      status("Sent " + short(tx.hash), "ok");
+      await tx.wait();
+      status("Minted " + n + " — " + short(tx.hash), "ok");
+      await check(); await refreshWindow();
+    } catch (e) { status(e.shortMessage || e.reason || e.message, "err"); }
+    finally { $("mintBtn").disabled = false; $("mintBtn").textContent = "MINT FREE"; }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    if (C.CONTRACT) $("contractCell").textContent = short(C.CONTRACT);
+    $("connect").addEventListener("click", connect);
+    $("checkBtn").addEventListener("click", check);
+    $("mintBtn").addEventListener("click", mint);
+    $("plus").addEventListener("click", () => { $("count").value = Math.min(5, count() + 1); });
+    $("minus").addEventListener("click", () => { $("count").value = Math.max(1, count() - 1); });
+    document.querySelectorAll("[data-max]").forEach(b => b.addEventListener("click", () => { $("count").value = Math.max(1, Math.min(5, Number(quota) || 1)); }));
+    refreshWindow();
+    setInterval(refreshWindow, 15000);
+  });
+})();
+</script>
+</body>
+</html>

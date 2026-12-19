@@ -1,4 +1,4 @@
-/* MfosCharacter — mint UI: 24h free whitelist, then $0.05 public fee */
+/* Neoncyberpunk — mint UI: 24h free whitelist, then on-chain priced mint */
 (function () {
   const C = window.CONFIG;
   const ABI = [
@@ -93,6 +93,7 @@
       const n = Number(supply);
       if (supplyEl) supplyEl.textContent = n.toLocaleString() + " / " + C.MAX_SUPPLY.toLocaleString();
       const state = { wlOpen, publicOpen, soldOut: n >= C.MAX_SUPPLY };
+      wlOpenNow = !!wlOpen;
       if (phaseEl) phaseEl.textContent = phaseLabel(state);
 
       const left = Number(wlEnd) * 1000 - Date.now();
@@ -120,9 +121,13 @@
     }
   }
 
+  let wlOpenNow = false;
+  const WL_LIMIT = 5;
+
   function count() {
     const el = $("count");
-    const n = Math.max(1, Math.min(C.MAX_PER_TX, parseInt(el?.value || "1", 10) || 1));
+    const cap = wlOpenNow ? WL_LIMIT : C.MAX_PER_TX;
+    const n = Math.max(1, Math.min(cap, parseInt(el?.value || "1", 10) || 1));
     if (el) el.value = n;
     return n;
   }
@@ -134,7 +139,7 @@
     const total = (parseFloat(C.FEE) * n).toFixed(8).replace(/0+$/, "").replace(/\.$/, "");
     q.textContent = state && state.wlOpen
       ? n + " free during whitelist"
-      : total + " ETH for " + n + " (public fee)";
+      : total + " ETH for " + n;
   }
 
   async function mint() {
@@ -150,7 +155,7 @@
       setStatus("Sent " + short(tx.hash), "ok");
       btn.textContent = "Mining…";
       await tx.wait();
-      setStatus("Minted " + n + " MfosCharacter. " + short(tx.hash), "ok");
+      setStatus("Minted " + n + " Neoncyberpunk. " + short(tx.hash), "ok");
       await refresh();
     } catch (e) {
       setStatus(e.shortMessage || e.reason || e.message || "Mint failed", "err");
@@ -163,9 +168,9 @@
     $("connect")?.addEventListener("click", connect);
     $("mintBtn")?.addEventListener("click", mint);
     $("count")?.addEventListener("input", () => updateQuote());
-    $("plus")?.addEventListener("click", () => { $("count").value = Math.min(C.MAX_PER_TX, count() + 1); updateQuote(); });
+    $("plus")?.addEventListener("click", () => { $("count").value = Math.min(wlOpenNow ? WL_LIMIT : C.MAX_PER_TX, count() + 1); updateQuote(); });
     $("minus")?.addEventListener("click", () => { $("count").value = Math.max(1, count() - 1); updateQuote(); });
-    document.querySelectorAll("[data-max]").forEach((b) => b.addEventListener("click", () => { $("count").value = C.MAX_PER_TX; updateQuote(); }));
+    document.querySelectorAll("[data-max]").forEach((b) => b.addEventListener("click", () => { $("count").value = wlOpenNow ? WL_LIMIT : C.MAX_PER_TX; updateQuote(); }));
     refresh();
     setInterval(refresh, 15000);
   });

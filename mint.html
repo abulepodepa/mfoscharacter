@@ -3,17 +3,19 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Mint — MfosCharacter</title>
+<title>Mint — Neoncyberpunk</title>
 <link rel="icon" href="/img/logo.png" />
 <link rel="stylesheet" href="/css/style.css" />
 </head>
 <body>
 <header>
   <div class="wrap nav">
-    <a class="brand" href="/"><img src="/img/logo.png" alt="" />MFOSCHARACTER</a>
+    <a class="brand" href="/"><img src="/img/logo.png" alt="" />NEONCYBERPUNK</a>
     <a class="link" href="/">Home</a>
+    <a class="link" href="/wl.html">Whitelist</a>
     <a class="link active" href="/mint.html">Mint</a>
     <a class="link" href="/gallery.html">Gallery</a>
+    <a class="link" href="https://x.com/Neoncyberpunk" target="_blank" rel="noopener">X</a>
     <span class="spacer"></span>
     <button id="connect">CONNECT</button>
   </div>
@@ -23,11 +25,11 @@
   <h2>Mint</h2>
   <div class="mint-grid">
     <div class="card">
-      <h3>24h free whitelist → public fee</h3>
+      <h3>Free whitelist — 24 hours · limit 5 per wallet</h3>
       <div class="stats" style="grid-template-columns:repeat(3,1fr);margin:0 0 14px">
         <div class="stat"><div class="k">Minted</div><div class="v" id="supply">—</div></div>
         <div class="stat"><div class="k">Phase</div><div class="v" id="phase">—</div></div>
-        <div class="stat"><div class="k">Fee</div><div class="v" id="fee">0.0000345 ETH</div></div>
+        <div class="stat"><div class="k">Window</div><div class="v">24h free</div></div>
       </div>
       <p style="color:var(--muted);font-size:12px;margin:0 0 12px" id="timer"></p>
 
@@ -38,7 +40,7 @@
 
       <div class="counter">
         <button id="minus">−</button>
-        <input id="count" type="number" value="1" min="1" max="100" />
+        <input id="count" type="number" value="1" min="1" max="5" />
         <button id="plus">+</button>
         <button data-max>MAX</button>
       </div>
@@ -46,18 +48,18 @@
       <button id="mintBtn" class="btn primary" style="width:100%;margin-top:14px">MINT</button>
       <div id="status"></div>
       <p style="color:var(--muted);font-size:12px;margin-top:14px">
-        Max 100 per tx · 10,000 supply · Robinhood Chain 4663 · royalty 5%
+        Whitelist limit 5 per wallet · 10,000 supply · Robinhood Chain 4663 · royalty 5%
       </p>
     </div>
 
     <div class="card">
       <h3>Preview</h3>
-      <img src="/img/tokens/33.png" alt="MfosCharacter preview" style="width:100%;border:1px solid var(--line);border-radius:6px;image-rendering:pixelated" />
+      <img src="/img/tokens/33.png" alt="Neoncyberpunk preview" style="width:100%;border:1px solid var(--line);border-radius:6px;image-rendering:pixelated" />
       <table style="margin-top:12px">
-        <tr><td>Collection</td><td>MfosCharacter</td></tr>
-        <tr><td>Symbol</td><td>MFOS</td></tr>
+        <tr><td>Collection</td><td>Neoncyberpunk</td></tr>
+        <tr><td>Symbol</td><td>MFOS (on-chain)</td></tr>
         <tr><td>Supply</td><td>10,000</td></tr>
-        <tr><td>Public fee</td><td>0.0000345 ETH (~$0.05)</td></tr>
+        
         <tr><td>Contract</td><td id="contractCell">not deployed</td></tr>
       </table>
     </div>
@@ -66,7 +68,8 @@
 
 <footer>
   <div class="wrap row">
-    <span>© 2026 MfosCharacter</span>
+    <span>© 2026 Neoncyberpunk</span>
+    <a href="https://x.com/Neoncyberpunk" target="_blank" rel="noopener">X</a>
     <a href="https://robin.etherscan.io" target="_blank" rel="noopener">Explorer</a>
     <span class="spacer"></span>
     <span>Robinhood Chain · 4663</span>

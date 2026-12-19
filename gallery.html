@@ -3,18 +3,19 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Gallery — Onchain Robos</title>
+<title>Gallery — Neoncyberpunk</title>
 <link rel="icon" href="/img/logo.png" />
 <link rel="stylesheet" href="/css/style.css" />
 </head>
 <body>
 <header>
   <div class="wrap nav">
-    <a class="brand" href="/"><img src="/img/logo.png" alt="" />ONCHAIN ROBOS</a>
+    <a class="brand" href="/"><img src="/img/logo.png" alt="" />NEONCYBERPUNK</a>
     <a class="link" href="/">Home</a>
+    <a class="link" href="/wl.html">Whitelist</a>
     <a class="link" href="/mint.html">Mint</a>
     <a class="link active" href="/gallery.html">Gallery</a>
-    <a class="link" href="/claim.html">Claim</a>
+    <a class="link" href="https://x.com/Neoncyberpunk" target="_blank" rel="noopener">X</a>
     <span class="spacer"></span>
     <button id="connect">CONNECT</button>
   </div>
@@ -38,7 +39,8 @@
 
 <footer>
   <div class="wrap row">
-    <span>© 2026 Onchain Robos</span>
+    <span>© 2026 Neoncyberpunk</span>
+    <a href="https://x.com/Neoncyberpunk" target="_blank" rel="noopener">X</a>
     <a href="https://robin.etherscan.io" target="_blank" rel="noopener">Explorer</a>
     <span class="spacer"></span>
     <span>Robinhood Chain · 4663</span>
@@ -63,7 +65,7 @@
     const slice = filtered.slice(cursor, cursor + page);
     for (const t of slice) {
       const fig = document.createElement("figure");
-      fig.innerHTML = `<img loading="lazy" src="${window.CONFIG.IMG_BASE}/${t.id}.png" alt="Onchain Robos #${t.id}">
+      fig.innerHTML = `<img loading="lazy" src="${window.CONFIG.IMG_BASE}/${t.id}.png" alt="Neoncyberpunk #${t.id}">
         <figcaption><span>#${t.id}</span><span>${t.tier}</span></figcaption>`;
       grid.appendChild(fig);
     }
